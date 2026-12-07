@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { FREELANCER_PRESETS, calcFreelancerTax, formatKRW, SITE_URL } from "@/lib/tax";
+import { FREELANCER_PRESETS, calcFreelancerTax, formatKRW, SITE_URL, CURRENT_YEAR } from "@/lib/tax";
 import { FreelancerTaxCalculator } from "@/components/TaxCalculators";
 import { AdSlot } from "@/components/AdSlot";
 
@@ -20,7 +20,7 @@ export async function generateMetadata({
   if (!FREELANCER_PRESETS.includes(val as (typeof FREELANCER_PRESETS)[number])) return {};
   const label = val >= 10000 ? `${val / 10000}억 원` : `${val.toLocaleString()}만 원`;
   return {
-    title: `2026 프리랜서 연수입 ${label} 3.3% 종합소득세 환급액 계산`,
+    title: `${CURRENT_YEAR} 프리랜서 연수입 ${label} 3.3% 종합소득세 환급액 계산`,
     description: `연수입 ${label} 프리랜서의 3.3% 원천징수 기납부세액과 5월 종합소득세 예상 환급·납부액을 경비율별로 계산하세요.`,
     alternates: { canonical: `${SITE_URL}/freelancer/${amount}/` },
   };
@@ -46,7 +46,7 @@ export default async function FreelancerDetailPage({
 
       <header className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 space-y-4">
         <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">
-          2026 프리랜서 연수입 {label} 종합소득세 환급 시뮬레이션
+          {CURRENT_YEAR} 프리랜서 연수입 {label} 종합소득세 환급 시뮬레이션
         </h1>
         <p className="text-xs text-slate-500">필요경비율 60% 가정 기준 (아래 슬라이더로 본인 경비율 조정 가능)</p>
         <div className="grid gap-3 sm:grid-cols-3">

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SALARY_PRESETS, FREELANCER_PRESETS } from "@/lib/tax";
+import { SALARY_PRESETS, FREELANCER_PRESETS, CURRENT_YEAR } from "@/lib/tax";
 import {
   SalaryCalculator,
   FreelancerTaxCalculator,
@@ -12,7 +12,7 @@ export default function HomePage() {
     <div className="mx-auto max-w-5xl px-4 py-8 sm:py-12 space-y-12">
       <section className="text-center space-y-4">
         <h1 className="mx-auto max-w-3xl text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl sm:leading-tight">
-          2026 연봉 실수령액 · 프리랜서 3.3% 환급,
+          {CURRENT_YEAR} 연봉 실수령액 · 프리랜서 3.3% 환급,
           <br />
           <span className="text-amber-600">내 세금과 월급을 10초 만에 계산</span>
         </h1>
@@ -30,7 +30,7 @@ export default function HomePage() {
 
       <section className="grid gap-6 md:grid-cols-2">
         <div className="rounded-2xl border border-slate-200 bg-white p-6">
-          <h2 className="text-base font-bold text-slate-900">연봉별 2026 월 실수령액표 바로보기</h2>
+          <h2 className="text-base font-bold text-slate-900">연봉별 {CURRENT_YEAR} 월 실수령액표 바로보기</h2>
           <div className="mt-4 flex flex-wrap gap-2">
             {SALARY_PRESETS.map((v) => (
               <Link

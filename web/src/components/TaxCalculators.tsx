@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Wallet, Briefcase, Coins } from "lucide-react";
-import { calcSalaryNet, calcFreelancerTax, formatKRW } from "@/lib/tax";
+import { calcSalaryNet, calcFreelancerTax, formatKRW, CURRENT_YEAR } from "@/lib/tax";
 
 export function SalaryCalculator({ initialAnnual = 5000 }: { initialAnnual?: number }) {
   const [annual, setAnnual] = useState(initialAnnual);
@@ -14,7 +14,7 @@ export function SalaryCalculator({ initialAnnual = 5000 }: { initialAnnual?: num
     <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
       <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700">
         <Wallet className="h-3.5 w-3.5" />
-        2026 연봉 실수령액 계산기
+        {CURRENT_YEAR} 연봉 실수령액 계산기
       </span>
       <h2 className="mt-2 text-xl font-bold text-slate-900">직장인 월 실수령액 · 4대보험 공제 내역</h2>
 

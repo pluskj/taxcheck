@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Calculator } from "lucide-react";
-import { SITE_URL } from "@/lib/tax";
+import { SITE_URL, CURRENT_YEAR } from "@/lib/tax";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "세금체크 — 2026 연봉 실수령액 · 프리랜서 3.3% 환급 · 퇴직금 계산기",
+    default: `세금체크 — ${CURRENT_YEAR} 연봉 실수령액 · 프리랜서 3.3% 환급 · 퇴직금 계산기`,
     template: "%s | 세금체크",
   },
-  description:
-    "2026 최신 4대보험 요율 기준 직장인 연봉 실수령액, 프리랜서 3.3% 종합소득세 환급액, 퇴직금·실업급여를 로그인 없이 10초 만에 계산하세요.",
+  description: `${CURRENT_YEAR} 최신 4대보험 요율 기준 직장인 연봉 실수령액, 프리랜서 3.3% 종합소득세 환급액, 퇴직금·실업급여를 로그인 없이 10초 만에 계산하세요.`,
   openGraph: {
     type: "website",
     locale: "ko_KR",
@@ -55,7 +54,7 @@ export default function RootLayout({
               </span>
               <span className="text-lg">세금체크</span>
               <span className="hidden rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700 sm:inline-block">
-                2026
+                {CURRENT_YEAR}
               </span>
             </Link>
 
@@ -91,7 +90,7 @@ export default function RootLayout({
               </div>
             </div>
             <p className="text-xs leading-relaxed text-slate-400">
-              본 서비스는 2026년 4대보험 요율 및 소득세율 구간을 기준으로 참고용 시뮬레이션 결과를
+              본 서비스는 {CURRENT_YEAR}년 4대보험 요율 및 소득세율 구간을 기준으로 참고용 시뮬레이션 결과를
               제공합니다. 정확한 세액 신고 및 공제 적용은 국세청 홈택스 또는 세무 전문가와 확인하세요.
             </p>
           </div>

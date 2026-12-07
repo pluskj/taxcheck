@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { SALARY_PRESETS, calcSalaryNet, formatKRW, SITE_URL } from "@/lib/tax";
+import { SALARY_PRESETS, calcSalaryNet, formatKRW, SITE_URL, CURRENT_YEAR } from "@/lib/tax";
 import { SalaryCalculator } from "@/components/TaxCalculators";
 import { AdSlot } from "@/components/AdSlot";
 
@@ -21,8 +21,8 @@ export async function generateMetadata({
   const label = val >= 10000 ? `${val / 10000}억 원` : `${val.toLocaleString()}만 원`;
   const r = calcSalaryNet(val);
   return {
-    title: `2026 연봉 ${label} 실수령액 (${formatKRW(r.netMonthly)}) — 4대보험·세금 공제표`,
-    description: `연봉 ${label} 직장인의 2026년 예상 월 실수령액은 ${formatKRW(r.netMonthly)}입니다. 국민연금·건강보험·소득세 상세 공제 내역을 확인하세요.`,
+    title: `${CURRENT_YEAR} 연봉 ${label} 실수령액 (${formatKRW(r.netMonthly)}) — 4대보험·세금 공제표`,
+    description: `연봉 ${label} 직장인의 ${CURRENT_YEAR}년 예상 월 실수령액은 ${formatKRW(r.netMonthly)}입니다. 국민연금·건강보험·소득세 상세 공제 내역을 확인하세요.`,
     alternates: { canonical: `${SITE_URL}/salary/${amount}/` },
   };
 }
@@ -47,7 +47,7 @@ export default async function SalaryDetailPage({
 
       <header className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 space-y-4">
         <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">
-          2026 연봉 {label} 월 실수령액 및 공제 내역
+          {CURRENT_YEAR} 연봉 {label} 월 실수령액 및 공제 내역
         </h1>
         <div className="grid gap-3 sm:grid-cols-3">
           <div className="rounded-2xl bg-amber-50 p-4">
